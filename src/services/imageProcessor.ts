@@ -5,7 +5,7 @@
 export const processTransparency = (base64Input: string): Promise<string> => {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.crossOrigin = "Anonymous"; // Handle potential CORS if relying on external URLs, though we use Base64 here.
+    img.crossOrigin = "Anonymous";
     
     img.onload = () => {
       const canvas = document.createElement('canvas');
@@ -55,7 +55,7 @@ export const processTransparency = (base64Input: string): Promise<string> => {
       resolve(canvas.toDataURL('image/png'));
     };
 
-    img.onerror = (err) => {
+    img.onerror = () => {
       reject(new Error("Failed to load image for processing"));
     };
 

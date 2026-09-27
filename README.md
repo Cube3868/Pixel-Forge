@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Pixel Forge AI
 
-# Run and deploy your AI Studio app
+Generate pixel art game assets (characters, weapons, props, vehicles) and animation frames with Gemini, with automatic green-screen background removal.
 
-This contains everything you need to run your app locally.
+## Setup
 
-View your app in AI Studio: https://ai.studio/apps/drive/1A-Nv_7hjCdIPNZQWuspjUzIcrKQpBSfw
+Requires Node.js 18+.
 
-## Run Locally
+```bash
+npm install
+cp .env.example .env.local   # then set GEMINI_API_KEY
+npm run dev                  # http://localhost:3000
+```
 
-**Prerequisites:**  Node.js
+## Scripts
 
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run typecheck` | Type-check with `tsc` |
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Structure
+
+```
+src/
+  App.tsx                  # App flow: prompt -> baseline -> animation dashboard
+  components/              # SpriteCard, AnimationPreview
+  services/geminiService.ts  # Gemini/Imagen calls
+  services/imageProcessor.ts # Canvas chroma-key background removal
+  types.ts
+```

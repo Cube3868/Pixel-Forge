@@ -1,5 +1,0 @@
-{
-  "name": "Pixel Forge AI",
-  "description": "A generative AI tool that creates 2D pixel art character sheets with automatic transparency processing using Gemini models.",
-  "requestFramePermissions": []
-}

@@ -1,11 +1,11 @@
 import React, { useState, useCallback } from 'react';
 import JSZip from 'jszip';
-import { AppState, AssetJob, AssetDNA } from './types';
+import { AppState, AssetJob } from './types';
 import { analyzeAssetRequest, generateBaselineImage, generateAssetFrame, validateAssetConsistency } from './services/geminiService';
 import { processTransparency } from './services/imageProcessor';
 import { SpriteCard } from './components/SpriteCard';
 import { AnimationPreview } from './components/AnimationPreview';
-import { Wand2, Download, RefreshCw, Check, Layers, Play, Plus, Trash2, CheckSquare, Gamepad2 } from 'lucide-react';
+import { Wand2, Download, RefreshCw, Layers, Play, Plus, Trash2, Gamepad2 } from 'lucide-react';
 
 const App: React.FC = () => {
   const [state, setState] = useState<AppState>({ status: 'idle' });

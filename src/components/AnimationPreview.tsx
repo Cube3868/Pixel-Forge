@@ -30,7 +30,7 @@ export const AnimationPreview: React.FC<AnimationPreviewProps> = ({ frames, fps 
   const currentFrame = frames[safeIndex];
 
   return (
-    <div className="w-full h-full bg-[url('https://www.transparenttextures.com/patterns/checkered-light-emboss.png')] bg-slate-800 flex items-center justify-center relative overflow-hidden group">
+    <div className="w-full h-full checkerboard bg-slate-800 flex items-center justify-center relative overflow-hidden group">
       <img 
         src={currentFrame} 
         alt={`Frame ${safeIndex + 1}`}

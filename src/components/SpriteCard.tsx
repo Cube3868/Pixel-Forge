@@ -56,7 +56,7 @@ export const SpriteCard: React.FC<SpriteCardProps> = ({ job, onToggleSelect, onP
       <div className="relative aspect-square bg-slate-900 flex items-center justify-center overflow-hidden">
         
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/checkered-light-emboss.png')] opacity-50"></div>
+        <div className="absolute inset-0 checkerboard opacity-50"></div>
 
         {job.status === 'complete' && job.processedImage && (
           <img 
